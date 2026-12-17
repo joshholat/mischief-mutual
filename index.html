@@ -4,8 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f8f3e5">
-  <meta name="description" content="Mischief Mutual. Against the rat race. Coming soon.">
-  <title>Mischief Mutual — Coming Soon</title>
+  <meta name="description" content="Mischief Mutual. Against the rat race. Read the manifesto.">
+  <title>Mischief Mutual — Against the Rat Race</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.88em' font-size='88'%3E🐀%3C/text%3E%3C/svg%3E">
   <link rel="stylesheet" href="broadcast.css">
   <script src="broadcast.js" defer></script>
@@ -105,35 +105,42 @@
       letter-spacing: -.03em;
     }
 
-    .status {
+    .manifesto {
       display: flex;
       align-items: center;
       gap: 1.25em;
+      min-height: 44px;
       margin-top: clamp(2.5rem, 6svh, 4.5rem);
       color: var(--rust);
       font: 700 clamp(.6875rem, .1em, .875rem)/1.4 Arial, sans-serif;
       letter-spacing: .22em;
       text-transform: uppercase;
+      text-decoration: none;
     }
 
-    .status::before, .status::after {
+    .manifesto::before, .manifesto::after {
       content: "";
       height: 1px;
-      width: 3em;
+      width: min(3em, 7vw);
       background: currentColor;
+    }
+
+    .manifesto:is(:hover, :focus-visible) {
+      text-decoration: underline;
+      text-underline-offset: .4em;
     }
 
     @media (max-height: 28rem) {
       .crest { width: 2.1em; margin-bottom: .12em; }
       .rat { font-size: .74em; }
       .tagline { font-size: 1.125rem; margin-top: .6em; }
-      .status { margin-top: 5svh; }
+      .manifesto { margin-top: 3svh; }
     }
   </style>
 </head>
 <body>
   <main>
-    <button class="crest" type="button" aria-label="Play Ratware broadcast" disabled>
+    <button class="crest" type="button" aria-label="Play Mischief Mutual broadcast" disabled>
       <svg aria-hidden="true" viewBox="0 0 280 144" xmlns="http://www.w3.org/2000/svg">
         <g id="laurel">
           <path d="M104 140C48 130 18 92 31 40" fill="none" stroke="currentColor" stroke-width="2"/>
@@ -160,22 +167,22 @@
     </button>
     <h1>Mischief<br>Mutual</h1>
     <p class="tagline">Against the rat race.</p>
-    <p class="status">Coming soon</p>
+    <a class="manifesto" href="manifesto.html">Read the manifesto</a>
   </main>
   <div id="broadcast" aria-hidden="true" hidden>
     <div class="picture">
-      <img src="ratware.svg" alt="" width="500" height="400">
+      <img src="mischief.svg" alt="" width="500" height="400">
       <p>Against the <span>rat race.</span></p>
     </div>
     <div class="viewfinder">
       <div class="station">
-        <b>Live</b> Ratware Systems
+        <b>Live</b> From the walls
         <span class="timecode">00:00:00:00</span>
       </div>
       <div class="ticker">
         Mischief Mutual
         <div class="track"><span>🐀</span></div>
-        Coming soon
+        <span class="cheese">🧀</span>
       </div>
     </div>
   </div>
