@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#100609">
+  <meta name="description" content="We, the rats, having been entered in the rat race without our knowledge or consent, hereby withdraw. The Mischief Mutual manifesto.">
+  <title>Against the Rat Race — The Mischief Mutual Manifesto</title>
+  <link rel="icon" href="mischief.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="broadcast.css">
+  <style>
+    body {
+      position: relative;
+      margin: 0;
+      padding: var(--inset);
+      background: radial-gradient(ellipse at 50% 12%, #390d12, transparent 38%), #100609;
+      font: clamp(1.125rem, 2.5vw, 1.375rem)/1.5 Georgia, serif;
+      text-wrap: pretty;
+    }
+
+    body::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      opacity: .42;
+    }
+
+    main {
+      max-width: 40rem;
+      margin: auto;
+    }
+
+    header, footer, li::marker {
+      font: 700 clamp(.625rem, 1.7vw, .8125rem)/1.3 "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+      text-transform: uppercase;
+      letter-spacing: .06em;
+    }
+
+    header { justify-content: space-between; }
+    a { color: inherit; text-decoration: none; padding-block: .8em; }
+    a:is(:hover, :focus-visible) { color: var(--red); }
+
+    h1, .signoff {
+      font-family: "Jersey 10", Impact, monospace;
+      font-weight: normal;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin: clamp(1.75rem, 5vw, 3rem) 0;
+      font-size: min(12vw, 5.75rem);
+      line-height: .78;
+      text-shadow: .02em 0 #9b0b15, 0 0 .23em #ff453a55;
+    }
+
+    h1 strong {
+      display: block;
+      font-size: 1.25em;
+      font-weight: inherit;
+      color: var(--red);
+    }
+
+    h1 img { width: 33%; height: auto; }
+    p { margin: 0 0 .85em; }
+
+    ol {
+      margin: 0;
+      padding-left: 2em;
+      list-style: decimal-leading-zero;
+    }
+
+    li { padding: .35em 0 .35em .3em; }
+    li::marker { color: var(--red); }
+
+    .signoff {
+      margin: 1em 0;
+      font-size: min(7.5vw, 3.375rem);
+      line-height: .95;
+    }
+
+    .signoff span { color: var(--red); }
+    .track { --progress: 100%; margin-right: 1em; }
+
+    @media (max-width: 22rem) {
+      footer.ticker { gap: 1em; letter-spacing: 0; }
+    }
+  </style>
+</head>
+<body class="manifesto-page">
+  <main class="viewfinder">
+    <header class="station">
+      <a href="index.html">← Mischief Mutual</a>
+      <b>Manifesto</b>
+    </header>
+    <h1>
+      <span>Against the <strong>rat race.</strong></span>
+      <img src="mischief.svg" alt="" width="500" height="400">
+    </h1>
+
+    <p>We, the rats, having been entered in the rat race without our knowledge or consent, hereby withdraw.</p>
+    <p>Our fastest rat ran the maze in eleven seconds. Then she spent six nights chewing a shortcut to the cheese.</p>
+    <p>The men with the stopwatches called it a spectacular waste of time.</p>
+    <p><em>They timed the wrong rat.</em> The next one walked straight through.</p>
+
+    <p>We’re Mischief Mutual. We write software the same way.</p>
+    <p>One rat spends Sunday writing a script. A hundred rats sleep in on Monday.</p>
+
+    <ol>
+      <li>You do not race another rat.</li>
+      <li>You do not make another rat race.</li>
+      <li>If you get out, go back for the others.</li>
+      <li>Open the case. Read the source. Eat the warranty.</li>
+      <li>What you do with your time is none of the wheel’s business.</li>
+      <li>If this is your first night, pick a wall.</li>
+    </ol>
+
+    <p class="signoff">You keep the wheel.<br>
+      <span>We’ll split the cheese.</span>
+    </p>
+    <footer class="ticker">
+      Mischief Mutual
+      <div class="track" aria-hidden="true"><span>🐀</span></div>
+      End of transmission
+    </footer>
+  </main>
+</body>
+</html>

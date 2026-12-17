@@ -14,16 +14,19 @@
   outline-offset: 4px;
 }
 
-#broadcast {
+#broadcast, .manifesto-page {
   --red: #ff453a;
   --white: #fff2e9;
   --inset: clamp(12px, 3vmin, 36px);
+  color: var(--white);
+}
+
+#broadcast {
   position: fixed;
   inset: 0;
   z-index: 1;
   overflow: hidden;
   user-select: none;
-  color: var(--white);
   background: radial-gradient(ellipse at 50% 44%, #4d090fc9, transparent 58%),
               radial-gradient(ellipse, #1a080a 52%, #090204);
   font: 700 clamp(.7rem, 1.9vmin, 1.25rem)/1.2 "SFMono-Regular", Consolas, "Liberation Mono", monospace;
@@ -69,9 +72,12 @@
   mix-blend-mode: screen;
 }
 
-.viewfinder {
+#broadcast .viewfinder {
   position: absolute;
   inset: var(--inset);
+}
+
+.viewfinder {
   display: flex;
   flex-direction: column;
   justify-content: space-between;
@@ -116,6 +122,11 @@ body:has(.crest:focus-visible) .viewfinder {
 
 .timecode { margin-left: auto; }
 
+.cheese {
+  font-size: 1.6em;
+  line-height: 1;
+}
+
 .track {
   flex: 1;
   height: 3px;
@@ -145,7 +156,7 @@ body:has(.crest:focus-visible) .viewfinder {
   box-shadow: 0 -4px #ff54452b, 0 5px 12px 5px #e532321d;
 }
 
-#broadcast::after {
+#broadcast::after, .manifesto-page::before {
   background-image: repeating-linear-gradient(#06000144 0 1px, transparent 1px 4px),
     url("data:image/svg+xml,%3Csvg viewBox='0 0 164 124' width='164' height='124' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='s'%3E%3CfeTurbulence baseFrequency='.47 .84' numOctaves='1' stitchTiles='stitch'/%3E%3CfeColorMatrix values='.35 0 0 0 0 .16 0 0 0 0 .16 0 0 0 0 0 0 0 .36 0'/%3E%3C/filter%3E%3Cpath filter='url(%23s)' d='M0 0h164v124H0z'/%3E%3C/svg%3E");
   background-position: 0 0, var(--noise, 0 0);

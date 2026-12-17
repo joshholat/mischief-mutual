@@ -1,5 +1,6 @@
 (() => {
   const crest = document.querySelector(".crest");
+  const manifesto = document.querySelector(".manifesto");
   const feed = document.querySelector("#broadcast");
   const clock = feed.querySelector(".timecode");
   const track = feed.querySelector(".track");
@@ -58,7 +59,10 @@
 
   function schedule(delay) {
     if (automatic && !motion.matches && !document.hidden) {
-      timer = setTimeout(start, delay);
+      timer = setTimeout(() => {
+        if (manifesto.matches(":hover")) schedule(2400);
+        else start();
+      }, delay);
     }
   }
 
@@ -67,7 +71,7 @@
     cancelAnimationFrame(animation);
     document.body.classList.remove("interference");
     feed.hidden = true;
-    crest.setAttribute("aria-label", "Play Ratware broadcast");
+    crest.setAttribute("aria-label", "Play Mischief Mutual broadcast");
   }
 
   function tick(now) {
@@ -86,7 +90,7 @@
   function start() {
     clearTimeout(timer);
     feed.hidden = false;
-    crest.setAttribute("aria-label", "Stop Ratware broadcast");
+    crest.setAttribute("aria-label", "Stop Mischief Mutual broadcast");
     if (motion.matches) {
       // Manual, static alternate artwork with no timed changes.
       feed.removeAttribute("style");
@@ -107,6 +111,8 @@
   }
 
   crest.disabled = false;
+  // Keep keyboard focus visible even if the signal is already on air.
+  manifesto.addEventListener("focus", stop);
   // Even gaps in the clipped signal should respond to a tap.
   document.addEventListener("click", event => {
     if (!feed.hidden) stop();
