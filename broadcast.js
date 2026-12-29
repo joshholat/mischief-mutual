@@ -1,6 +1,6 @@
 (() => {
   const crest = document.querySelector(".crest");
-  const manifesto = document.querySelector(".manifesto");
+  const siteLinks = document.querySelector(".site-links");
   const feed = document.querySelector("#broadcast");
   const clock = feed.querySelector(".timecode");
   const track = feed.querySelector(".track");
@@ -60,7 +60,7 @@
   function schedule(delay) {
     if (automatic && !motion.matches && !document.hidden) {
       timer = setTimeout(() => {
-        if (manifesto.matches(":hover")) schedule(2400);
+        if (siteLinks.matches(":hover")) schedule(2400);
         else start();
       }, delay);
     }
@@ -112,7 +112,7 @@
 
   crest.disabled = false;
   // Keep keyboard focus visible even if the signal is already on air.
-  manifesto.addEventListener("focus", stop);
+  siteLinks.addEventListener("focusin", stop);
   // Even gaps in the clipped signal should respond to a tap.
   document.addEventListener("click", event => {
     if (!feed.hidden) stop();

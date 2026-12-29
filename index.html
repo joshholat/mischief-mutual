@@ -105,27 +105,35 @@
       letter-spacing: -.03em;
     }
 
-    .manifesto {
+    .site-links {
       display: flex;
+      justify-content: center;
       align-items: center;
-      gap: 1.25em;
-      min-height: 44px;
+      flex-wrap: wrap;
+      column-gap: 1.4em;
       margin-top: clamp(2.5rem, 6svh, 4.5rem);
       color: var(--rust);
       font: 700 clamp(.6875rem, .1em, .875rem)/1.4 Arial, sans-serif;
       letter-spacing: .22em;
       text-transform: uppercase;
+    }
+
+    .site-links a {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      color: inherit;
       text-decoration: none;
     }
 
-    .manifesto::before, .manifesto::after {
+    .site-links::before, .site-links::after {
       content: "";
       height: 1px;
       width: min(3em, 7vw);
       background: currentColor;
     }
 
-    .manifesto:is(:hover, :focus-visible) {
+    .site-links a:is(:hover, :focus-visible) {
       text-decoration: underline;
       text-underline-offset: .4em;
     }
@@ -134,7 +142,12 @@
       .crest { width: 2.1em; margin-bottom: .12em; }
       .rat { font-size: .74em; }
       .tagline { font-size: 1.125rem; margin-top: .6em; }
-      .manifesto { margin-top: 3svh; }
+      .site-links { margin-top: 3svh; }
+    }
+
+    @media (max-width: 32rem) {
+      .site-links { flex-direction: column; }
+      .site-links::before, .site-links::after, .site-links span { display: none; }
     }
   </style>
 </head>
@@ -167,7 +180,11 @@
     </button>
     <h1>Mischief<br>Mutual</h1>
     <p class="tagline">Against the rat race.</p>
-    <a class="manifesto" href="manifesto.html">Read the manifesto</a>
+    <nav class="site-links" aria-label="Explore Mischief Mutual">
+      <a href="manifesto.html">Read the manifesto</a>
+      <span aria-hidden="true">/</span>
+      <a href="sonosbar.html">Get SonosBar</a>
+    </nav>
   </main>
   <div id="broadcast" aria-hidden="true" hidden>
     <div class="picture">
