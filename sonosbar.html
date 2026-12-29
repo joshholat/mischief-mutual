@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#100609">
-  <meta name="description" content="We got tired of waiting for the Sonos app just to skip a song. SonosBar puts playback and volume in your Mac’s menu bar.">
+  <meta name="description" content="SonosBar puts Sonos playback and volume in your Mac’s menu bar. Skip a song or turn it down without waiting for the Sonos app to open.">
   <title>SonosBar — Mischief Mutual</title>
   <link rel="canonical" href="https://mischiefmutual.com/sonosbar.html">
   <meta property="og:type" content="website">
@@ -55,7 +55,7 @@
     }
 
     nav, .brand, .download, figcaption { display: flex; align-items: center; }
-    nav { justify-content: space-between; gap: 1rem; border-bottom: 1px solid var(--rule); }
+    nav { border-bottom: 1px solid var(--rule); }
     a { color: inherit; }
     nav a { padding: .75rem 0; text-decoration: none; }
     .brand { gap: .65rem; }
@@ -65,9 +65,9 @@
 
     .hero {
       display: grid;
-      grid-template-columns: 1fr 1fr;
+      grid-template-columns: 1.25fr 1fr;
       align-items: center;
-      gap: clamp(2rem, 5vw, 5rem);
+      gap: clamp(1.5rem, 3vw, 3rem);
       margin: clamp(2rem, 5vh, 5rem) 0;
     }
 
@@ -80,7 +80,7 @@
     }
     h1 span, figcaption b { color: var(--red); }
     .lead { margin: .55em 0 .35em; font-size: clamp(1.6rem, 3.1vw, 2.6rem); line-height: 1.12; text-wrap: balance; }
-    .description { margin: 0; max-width: 33ch; color: var(--muted); font-size: 1.16rem; }
+    .description { margin: 0; max-width: 38ch; color: var(--muted); font-size: 1.16rem; }
     .download {
       display: inline-flex;
       justify-content: space-between;
@@ -125,6 +125,15 @@
     .install li { margin-bottom: .4rem; padding-left: .3rem; }
     .ticker { padding-top: 1.4rem; color: var(--muted); font-size: .65rem; }
     .track { --progress: 100%; margin-right: .8rem; }
+    .manifesto-link {
+      display: grid;
+      place-items: center;
+      flex: 0 0 44px;
+      min-height: 44px;
+      font-size: 1.25rem;
+      text-decoration: none;
+    }
+    .manifesto-link:is(:hover, :focus-visible) { background: #ff453a18; }
 
     @media (max-width: 48rem) {
       .viewfinder { max-width: 35rem; }
@@ -141,14 +150,13 @@
   <main class="viewfinder">
     <nav aria-label="Site navigation">
       <a class="brand" href="index.html"><img src="mischief.svg" width="500" height="400" alt="">Mischief Mutual</a>
-      <a href="manifesto.html">Manifesto →</a>
     </nav>
     <div class="hero">
       <div>
         <p class="kind">Apple silicon / macOS 14+</p>
         <h1>Sonos<span>Bar</span></h1>
         <p class="lead">Your speakers answer to you.</p>
-        <p class="description">We got tired of waiting for the Sonos app just to skip a song. So we put play, pause, skip, and volume right in your Mac’s menu bar.</p>
+        <p class="description">The last thing a bad song needs is a loading screen. Skip it or turn it down from your Mac’s menu bar.</p>
         <a class="download" href="https://github.com/shawnhilgart/rat-os/releases">Download for Mac <span aria-hidden="true">↗</span></a>
         <p class="release-note">SonosBar.zip on GitHub Releases</p>
       </div>
@@ -172,6 +180,7 @@
         Mischief Mutual
         <div class="track" aria-hidden="true"><span>🐀</span></div>
         End of transmission
+        <a class="manifesto-link" href="manifesto.html" aria-label="Read the manifesto" title="Read the manifesto">📜</a>
       </footer>
     </div>
   </main>
