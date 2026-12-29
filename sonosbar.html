@@ -48,7 +48,7 @@
       padding: clamp(1rem, 3vh, 2.25rem) clamp(1rem, 4vw, 3.5rem);
     }
 
-    nav, .kind, .download, figcaption b, .ticker {
+    nav, .kind, .download, figcaption b, footer {
       font: bold .75rem/1.4 var(--mono);
       letter-spacing: .08em;
       text-transform: uppercase;
@@ -147,7 +147,6 @@
     .install[open] summary { border-bottom: 1px solid var(--rule); }
     .install[open] summary::after { transform: rotate(225deg); }
     .install ol {
-      max-width: 80ch;
       margin: 0;
       padding: 1rem 1.25rem 1.15rem calc(1rem + 4ch);
       list-style-type: decimal-leading-zero;
@@ -161,8 +160,14 @@
     @media (prefers-reduced-motion: no-preference) {
       .install:is([open], :hover, :focus-within) .cursor { animation: cursor-blink 1.1s step-end 4; }
     }
-    .ticker { padding-top: 1.4rem; color: var(--muted); font-size: .65rem; }
-    .track { --progress: 100%; margin-right: .8rem; }
+    footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-top: 1.4rem;
+      color: var(--muted);
+      font-size: .65rem;
+    }
     .manifesto-link {
       display: grid;
       place-items: center;
@@ -180,7 +185,6 @@
     @media (max-width: 24rem) {
       h1 { font-size: clamp(3.8rem, 23vw, 5rem); }
       nav, .kind, figcaption b { font-size: .66rem; }
-      .ticker { gap: .65rem; letter-spacing: 0; }
     }
   </style>
 </head>
@@ -194,7 +198,7 @@
         <p class="kind">Apple silicon / macOS 14+</p>
         <h1>Sonos<span>Bar</span></h1>
         <p class="lead">Your speakers answer to you.</p>
-        <p class="description">The Sonos app can take its time. You’ve got the controls in your menu bar.</p>
+        <p class="description">We got tired of letting a slow app call the shots. So we wrote our own Sonos controls. Now they’re yours, right in the menu bar.</p>
         <a class="download" href="https://github.com/shawnhilgart/rat-os/releases">Download for Mac <span aria-hidden="true">↗</span></a>
         <p class="release-note">SonosBar.zip on GitHub Releases</p>
       </div>
@@ -211,13 +215,11 @@
         <ol>
           <li>Download <strong>SonosBar.zip</strong> from the latest release. Unzip it, drag SonosBar into Applications, and open it.</li>
           <li>If macOS blocks the first launch, go to <strong>System Settings → Privacy &amp; Security</strong> and choose <strong>Open Anyway</strong> for SonosBar.</li>
-          <li>Allow local network access so SonosBar can find your speakers. To turn on the rats, open the palette menu and choose <strong>Rat</strong>.</li>
+          <li>Allow local network access so SonosBar can find your speakers. To turn on the rats, choose <strong>Rat</strong> in the palette menu.</li>
         </ol>
       </details>
-      <footer class="ticker">
+      <footer>
         Mischief Mutual
-        <div class="track" aria-hidden="true"><span>🐀</span></div>
-        End of transmission
         <a class="manifesto-link" href="manifesto.html" aria-label="Read the manifesto" title="Read the manifesto">📜</a>
       </footer>
     </div>
